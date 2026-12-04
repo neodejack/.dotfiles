@@ -1,6 +1,6 @@
 # Port of config.color_schemes["ghostty"] from ~/.wezterm.lua.
 # Import in Rex through Settings > Themes > Import Theme.
-background = #282c34
+background = #1A1A1A
 foreground = #ffffff
 cursor-color = #ffffff
 cursor-text = #353a44

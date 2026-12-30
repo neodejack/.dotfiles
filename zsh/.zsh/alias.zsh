@@ -38,6 +38,12 @@ alias cc="claude"
 # Remote Herdr panes intentionally omit TERM_PROGRAM. Pi otherwise disables
 # inline images, so advertise a Kitty-compatible terminal only for that case.
 pi() {
+  # Pi 1.1.0 only forwards clipboard copies via OSC 52 for SSH/Mosh sessions.
+  # Rex can also have remote clients; enable forwarding without changing the shell.
+  if [[ -n "${REX_BLOCK:-}" ]]; then
+    local -x SSH_CONNECTION="${SSH_CONNECTION:-rex}"
+  fi
+
   if [[ "${HERDR_ENV:-}" == "1" && -z "${TERM_PROGRAM:-}" ]]; then
     TERM_PROGRAM=WezTerm command pi "$@"
   else
